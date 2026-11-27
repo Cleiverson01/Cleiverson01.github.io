@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A injustiça com Neymar</title>
+
+  <title>A injustiça com Neymar Jr.</title>
 
   <style>
     body {
@@ -20,13 +21,15 @@
       color: #12345a;
       padding: 32px 24px;
       border-radius: 24px;
-      max-width: 640px;
+      max-width: 700px;
       margin: 24px auto;
       line-height: 1.5;
+      box-shadow: 0 10px 30px #0004;
+      animation: aparecer 1s ease;
     }
 
     .emoji {
-      font-size: 80px;
+      font-size: 70px;
       text-align: center;
       margin: 0;
     }
@@ -39,7 +42,7 @@
     }
 
     p {
-      font-size: 20px;
+      font-size: 19px;
     }
 
     .subtitulo {
@@ -49,6 +52,65 @@
       margin: 32px 0 12px;
     }
 
+    /* Menu de navegação */
+    .menu {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .menu a {
+      display: inline-block;
+      background: #0875b9;
+      color: white;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      background: #064b83;
+      transform: scale(1.05);
+    }
+
+    /* Foto principal */
+    .foto-principal {
+      width: 100%;
+      max-width: 400px;
+      display: block;
+      margin: 25px auto;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px #0875b950;
+      transition: 0.4s;
+    }
+
+    .foto-principal:hover {
+      transform: scale(1.04);
+    }
+
+    /* Galeria */
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .galeria img {
+      width: 100%;
+      max-width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: 0.4s;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px #0875b950;
+    }
+
     ul {
       list-style: none;
       padding: 0;
@@ -56,10 +118,44 @@
 
     li {
       background: #d9edff;
-      font-size: 20px;
+      font-size: 18px;
       padding: 12px 16px;
       border-radius: 12px;
       margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      background: #b9ddff;
+      transform: translateX(5px);
+    }
+
+    /* Botões */
+    .botao {
+      display: block;
+      width: fit-content;
+      margin: 25px auto;
+      padding: 12px 24px;
+      background: #0875b9;
+      color: white;
+      border: none;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .botao:hover {
+      background: #064b83;
+      transform: scale(1.05);
+    }
+
+    #mensagem {
+      text-align: center;
+      color: #0875b9;
+      font-weight: bold;
     }
 
     .rodape {
@@ -68,22 +164,51 @@
       opacity: 0.7;
       margin-top: 32px;
     }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
   </style>
 </head>
 
 <body>
-  <main>
+
+  <main id="inicio">
 
     <p class="emoji">💙⚽</p>
 
     <h1>A injustiça com Neymar Jr.</h1>
 
+    <div class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#opiniao">Minha opinião</a>
+    </div>
+
+    <img
+      class="foto-principal"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar%20PSG.jpg"
+      alt="Neymar Jr."
+    >
+
     <p>
       É triste ver um jogador com tanto talento receber
       tantas críticas e pouco reconhecimento. Neymar
       encantou o mundo com seus dribles, gols e sua
-      paixão pelo futebol. Nem sempre reconheceram
-      tudo o que ele fez dentro de campo.
+      paixão pelo futebol.
+    </p>
+
+    <p>
+      Nem sempre reconheceram tudo o que ele fez
+      dentro de campo.
     </p>
 
     <p class="subtitulo">O que me incomoda</p>
@@ -94,7 +219,23 @@
       <li>🇧🇷 Esquecer tudo que ele fez pela Seleção</li>
     </ul>
 
-    <p class="subtitulo">Minha opinião</p>
+    <p class="subtitulo" id="fotos">📸 Momentos de Neymar</p>
+
+    <div class="galeria">
+
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar%20PSG.jpg"
+        alt="Neymar no PSG"
+      >
+
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_-_FC_Barcelona_-_2015.jpg"
+        alt="Neymar no Barcelona"
+      >
+
+    </div>
+
+    <p class="subtitulo" id="opiniao">Minha opinião</p>
 
     <p>
       Neymar merece respeito por sua história.
@@ -103,10 +244,30 @@
       para o futebol brasileiro.
     </p>
 
+    <button class="botao" onclick="mostrarMensagem()">
+      💙 Clique aqui
+    </button>
+
+    <p id="mensagem"></p>
+
+    <a class="botao" href="#inicio">
+      ↑ Voltar ao início
+    </a>
+
     <p class="rodape">
       O talento passa, mas a história fica. 💙🇧🇷
+      <br>
+      Feito com HTML e CSS
     </p>
 
   </main>
+
+  <script>
+    function mostrarMensagem() {
+      document.getElementById("mensagem").textContent =
+        "Neymar, seu talento jamais será esquecido! 💙⚽";
+    }
+  </script>
+
 </body>
 </html>
